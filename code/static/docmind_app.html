@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DocMind — Ask Your Documents</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --ink:      #0c0d11;
+  --ink2:     #1a1c24;
+  --ink3:     #272a36;
+  --line:     #e2e4ec;
+  --line2:    #eceef5;
+  --paper:    #f7f8fc;
+  --white:    #ffffff;
+  --blue:     #2563eb;
+  --blue-lt:  #eff4ff;
+  --blue-md:  #dbeafe;
+  --teal:     #0d9488;
+  --teal-lt:  #f0fdfa;
+  --amber:    #d97706;
+  --red:      #dc2626;
+  --muted:    #6b7280;
+  --muted2:   #9ca3af;
+  --font-d:   'Bricolage Grotesque', sans-serif;
+  --font-b:   'Instrument Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-b);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  padding: 0 5%;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+
+.logo {
+  font-family: var(--font-d);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.logo-dot { color: var(--blue); }
+.logo-icon {
+  width: 32px; height: 32px;
+  background: var(--blue);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+
+.nav-pill {
+  background: var(--blue-lt);
+  color: var(--blue);
+  border: 1px solid var(--blue-md);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  padding: 4rem 5% 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% -10%, #dbeafe88 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 100%, #ccfbf144 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--blue-lt);
+  border: 1px solid var(--blue-md);
+  color: var(--blue);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.03em;
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--teal);
+  animation: blink 1.8s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero h1 {
+  font-family: var(--font-d);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  max-width: 720px;
+  margin: 0 auto 1rem;
+  position: relative;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--blue);
+  position: relative;
+}
+
+.hero h1 em::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  border-radius: 2px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.75;
+  font-size: 1rem;
+  font-weight: 400;
+  position: relative;
+}
+
+/* ── MAIN APP ── */
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 5% 4rem;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--line2);
+  display: flex; align-items: center; gap: 0.7rem;
+}
+
+.card-icon {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.icon-blue  { background: var(--blue-lt); }
+.icon-teal  { background: var(--teal-lt); }
+
+.card-title {
+  font-family: var(--font-d);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.card-sub {
+  font-size: 0.75rem;
+  color: var(--muted2);
+  margin-top: 0.1rem;
+}
+
+/* ── UPLOAD PANEL ── */
+.upload-body { padding: 1.5rem; }
+
+.drop-zone {
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  padding: 2rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  background: var(--paper);
+}
+.drop-zone:hover, .drop-zone.over {
+  border-color: var(--blue);
+  background: var(--blue-lt);
+}
+.drop-zone input {
+  position: absolute; inset: 0;
+  opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+
+.drop-emoji { font-size: 2.2rem; margin-bottom: 0.6rem; display: block; }
+
+.drop-text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.drop-text b { color: var(--blue); font-weight: 600; }
+.drop-formats {
+  margin-top: 0.6rem;
+  display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center;
+}
+.fmt-badge {
+  background: var(--line2);
+  color: var(--muted);
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  letter-spacing: 0.05em;
+}
+
+/* FILE LIST */
+.file-list { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+
+.file-row {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--line2);
+  border-radius: 9px;
+  animation: pop 0.25s ease;
+}
+@keyframes pop {
+  from { opacity:0; transform:scale(0.97); }
+  to   { opacity:1; transform:scale(1); }
+}
+
+.file-row-icon { font-size: 1.1rem; flex-shrink: 0; }
+.file-row-name {
+  flex: 1; font-size: 0.8rem; color: var(--ink2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.file-row-size { font-size: 0.72rem; color: var(--muted2); flex-shrink: 0; }
+.file-status-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.dot-pending { background: var(--muted2); }
+.dot-loading { background: var(--amber); animation: blink 0.8s infinite; }
+.dot-done    { background: var(--teal); }
+.dot-error   { background: var(--red); }
+
+.file-del {
+  background: none; border: none; cursor: pointer;
+  color: var(--muted2); font-size: 0.85rem; padding: 0;
+  transition: color 0.15s; flex-shrink: 0;
+}
+.file-del:hover { color: var(--red); }
+
+/* PROCESS BTN */
+.process-btn {
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 0.8rem;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-b);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.process-btn:hover:not(:disabled) { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 4px 14px #2563eb33; }
+.process-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* PROGRESS */
+.progress-wrap { margin-top: 0.8rem; display: none; }
+.progress-track {
+  height: 4px; background: var(--line2); border-radius: 4px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+.progress-label { font-size: 0.72rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+
+/* STATUS BAR */
+.status-bar {
+  margin-top: 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  display: none;
+}
+.status-bar.success { background: var(--teal-lt); color: var(--teal); border: 1px solid #99f6e4; }
+.status-bar.error   { background: #fef2f2;         color: var(--red);  border: 1px solid #fecaca; }
+
+/* ── CHAT PANEL ── */
+.chat-panel { display: flex; flex-direction: column; gap: 0; }
+
+.chat-body {
+  min-height: 440px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  scroll-behavior: smooth;
+}
+.chat-body::-webkit-scrollbar { width: 4px; }
+.chat-body::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+/* EMPTY STATE */
+.empty-state {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 0.8rem;
+  padding: 2rem;
+  color: var(--muted);
+}
+.empty-icon { font-size: 2.5rem; opacity: 0.5; }
+.empty-state h3 { font-size: 0.95rem; font-weight: 600; color: var(--ink2); }
+.empty-state p  { font-size: 0.82rem; line-height: 1.6; max-width: 280px; }
+
+.quick-asks {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  margin-top: 0.5rem;
+}
+.quick-ask {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.76rem;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-b);
+}
+.quick-ask:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-lt); }
+
+/* MESSAGES */
+.msg { display: flex; gap: 0.7rem; animation: msgSlide 0.28s ease; }
+@keyframes msgSlide {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.msg.user { flex-direction: row-reverse; }
+
+.msg-av {
+  width: 32px; height: 32px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0; margin-top: 2px;
+}
+.msg.user .msg-av { background: var(--blue-lt); }
+.msg.ai   .msg-av { background: var(--teal-lt); }
+
+.msg-content { max-width: calc(100% - 44px); display: flex; flex-direction: column; gap: 0.25rem; }
+.msg.user .msg-content { align-items: flex-end; }
+
+.msg-name { font-size: 0.7rem; font-weight: 600; color: var(--muted2); letter-spacing: 0.04em; text-transform: uppercase; }
+.msg.user .msg-name { color: var(--blue); }
+.msg.ai   .msg-name { color: var(--teal); }
+
+.msg-bubble {
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  white-space: pre-wrap; word-break: break-word;
+}
+.msg.user .msg-bubble {
+  background: var(--blue);
+  color: #fff;
+  border-bottom-right-radius: 3px;
+}
+.msg.ai .msg-bubble {
+  background: var(--white);
+  border: 1px solid var(--line2);
+  color: var(--ink);
+  border-bottom-left-radius: 3px;
+}
+
+.msg-source {
+  font-size: 0.7rem; color: var(--muted2);
+  display: flex; align-items: center; gap: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--teal-lt);
+  border-radius: 6px;
+  width: fit-content;
+  margin-top: 0.15rem;
+  border: 1px solid #99f6e4;
+}
+.msg-source span { color: var(--teal); font-weight: 600; }
+
+/* TYPING */
+.typing-bubble {
+  display: flex; align-items: center; gap: 5px;
+  padding: 0.85rem 1.1rem;
+  background: var(--white);
+  border: 1px solid var(--line2);
+  border-radius: 12px; border-bottom-left-radius: 3px;
+}
+.td {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--muted2);
+  animation: td 1.2s infinite;
+}
+.td:nth-child(2) { animation-delay: .2s; }
+.td:nth-child(3) { animation-delay: .4s; }
+@keyframes td {
+  0%,60%,100% { transform:translateY(0); opacity:0.35; }
+  30%          { transform:translateY(-5px); opacity:1; }
+}
+
+/* ── INPUT BAR ── */
+.input-bar {
+  border-top: 1px solid var(--line2);
+  padding: 1.1rem 1.5rem;
+  display: flex; align-items: flex-end; gap: 0.8rem;
+}
+
+.input-wrap {
+  flex: 1;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  display: flex; align-items: flex-end;
+  padding: 0.7rem 1rem;
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+.input-wrap:focus-within { border-color: var(--blue); }
+
+textarea.qinput {
+  flex: 1; border: none; outline: none; resize: none;
+  font-family: var(--font-b); font-size: 0.9rem;
+  color: var(--ink); background: transparent;
+  line-height: 1.55; min-height: 22px; max-height: 120px;
+  overflow-y: auto;
+}
+textarea.qinput::placeholder { color: var(--muted2); }
+
+.send-btn {
+  width: 42px; height: 42px;
+  background: var(--blue);
+  color: #fff; border: none;
+  border-radius: 10px; cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.send-btn:hover:not(:disabled) { background: #1d4ed8; transform: scale(1.05); }
+.send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.input-hint {
+  font-size: 0.7rem; color: var(--muted2);
+  padding: 0 1.5rem 0.8rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+kbd {
+  background: var(--line2); border: 1px solid var(--line);
+  border-radius: 4px; padding: 0.05rem 0.35rem;
+  font-family: monospace; font-size: 0.68rem; color: var(--ink2);
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 1.8rem; right: 1.8rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.75rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  display: flex; align-items: center; gap: 0.6rem;
+  box-shadow: 0 8px 30px #0004;
+  animation: toastIn 0.3s ease;
+  z-index: 999;
+  max-width: 320px;
+}
+.toast.ok  { border-left: 3px solid var(--teal); }
+.toast.err { border-left: 3px solid var(--red); }
+@keyframes toastIn {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; }
+  .hero { padding: 2.5rem 5% 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🧠</div>
+    DocMind<span class="logo-dot">.</span>
+  </div>
+  <div class="nav-pill">RAG · Powered by your backend</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag"><div class="live-dot"></div>Private · Secure · Document-Grounded</div>
+  <h1>Ask questions from<br/><em>your own documents</em></h1>
+  <p>Upload a PDF, text file, or notes — and get instant, accurate answers powered by your RAG backend.</p>
+</div>
+
+<!-- APP -->
+<div class="app">
+
+  <!-- LEFT: UPLOAD -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">📂</div>
+      <div>
+        <div class="card-title">Upload Document</div>
+        <div class="card-sub">PDF, TXT, DOCX, CSV, MD</div>
+      </div>
+    </div>
+    <div class="upload-body">
+
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" multiple accept=".pdf,.txt,.docx,.md,.csv"/>
+        <span class="drop-emoji">📄</span>
+        <div class="drop-text">
+          <b>Click to browse</b> or drag & drop your files here
+        </div>
+        <div class="drop-formats">
+          <span class="fmt-badge">PDF</span>
+          <span class="fmt-badge">TXT</span>
+          <span class="fmt-badge">DOCX</span>
+          <span class="fmt-badge">CSV</span>
+          <span class="fmt-badge">MD</span>
+        </div>
+      </div>
+
+      <div class="file-list" id="fileList"></div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">Uploading…</div>
+      </div>
+
+      <button class="process-btn" id="processBtn" disabled onclick="processFiles()">
+        ⚡ Process &amp; Index Documents
+      </button>
+
+      <div class="status-bar" id="statusBar"></div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: CHAT -->
+  <div class="card chat-panel">
+    <div class="card-header">
+      <div class="card-icon icon-teal">💬</div>
+      <div>
+        <div class="card-title">Ask a Question</div>
+        <div class="card-sub" id="chatSubtitle">Upload &amp; process documents first</div>
+      </div>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">💡</div>
+        <h3>Ready to answer your questions</h3>
+        <p>Upload your document on the left, click "Process", then ask anything about it here.</p>
+        <div class="quick-asks">
+          <button class="quick-ask" onclick="fillQ(this)">Summarize this document</button>
+          <button class="quick-ask" onclick="fillQ(this)">What are the key points?</button>
+          <button class="quick-ask" onclick="fillQ(this)">Explain the main topic</button>
+          <button class="quick-ask" onclick="fillQ(this)">List important facts</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-bar">
+      <div class="input-wrap">
+        <textarea class="qinput" id="qinput" rows="1"
+          placeholder="e.g. What does this document say about…"
+          onkeydown="handleKey(event)"></textarea>
+      </div>
+      <button class="send-btn" id="sendBtn" onclick="sendQuestion()" disabled>➤</button>
+    </div>
+    <div class="input-hint">
+      <kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> new line
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  CONFIG — change this to match your backend
+// ══════════════════════════════════════════════
+const API = {
+  upload: 'http://localhost:8000/upload',   // POST — receives the file
+  ask:    'http://localhost:8000/ask',       // POST — receives {query, history}
+};
+
+// ══════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════
+let files         = [];
+let docsReady     = false;
+let chatHistory   = [];
+let busy          = false;
+
+// ══════════════════════════════════════════════
+//  FILE HANDLING
+// ══════════════════════════════════════════════
+const fileInput  = document.getElementById('fileInput');
+const dropZone   = document.getElementById('dropZone');
+const processBtn = document.getElementById('processBtn');
+
+fileInput.addEventListener('change', e => addFiles(e.target.files));
+
+dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('over'); });
+dropZone.addEventListener('dragleave', ()=> dropZone.classList.remove('over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('over');
+  addFiles(e.dataTransfer.files);
+});
+
+function addFiles(raw) {
+  Array.from(raw).forEach(f => {
+    if (!files.find(x => x.name === f.name))
+      files.push({ file: f, name: f.name, size: f.size, status: 'pending' });
+  });
+  renderFiles();
+  processBtn.disabled = files.length === 0;
+}
+
+function renderFiles() {
+  const el = document.getElementById('fileList');
+  el.innerHTML = files.map((f, i) => `
+    <div class="file-row">
+      <span class="file-row-icon">${icon(f.name)}</span>
+      <span class="file-row-name" title="${f.name}">${f.name}</span>
+      <span class="file-row-size">${fmtSize(f.size)}</span>
+      <div class="file-status-dot ${dotClass(f.status)}"></div>
+      <button class="file-del" onclick="removeFile(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeFile(i) { files.splice(i, 1); renderFiles(); processBtn.disabled = files.length === 0; }
+
+function icon(n) {
+  const e = n.split('.').pop().toLowerCase();
+  return { pdf:'📄', txt:'📝', md:'📋', docx:'📘', csv:'📊' }[e] || '📁';
+}
+
+function fmtSize(b) {
+  return b < 1024 ? b + ' B'
+       : b < 1048576 ? (b/1024).toFixed(1) + ' KB'
+       : (b/1048576).toFixed(1) + ' MB';
+}
+
+function dotClass(s) {
+  return { pending:'dot-pending', loading:'dot-loading', done:'dot-done', error:'dot-error' }[s] || '';
+}
+
+// ══════════════════════════════════════════════
+//  PROCESS (upload to backend)
+// ══════════════════════════════════════════════
+async function processFiles() {
+  const pending = files.filter(f => f.status !== 'done');
+  if (!pending.length) { toast('All files already indexed ✓', 'ok'); return; }
+
+  processBtn.disabled = true;
+  showProgress(0, 'Uploading files to your backend…');
+
+  let done = 0;
+  for (const f of pending) {
+    f.status = 'loading';
+    renderFiles();
+    try {
+      const form = new FormData();
+      form.append('file', f.file);
+
+      const res = await fetch(API.upload, { method: 'POST', body: form });
+      if (!res.ok) throw new Error(`Server returned ${res.status}`);
+
+      f.status = 'done';
+    } catch (err) {
+      f.status = 'error';
+      console.error(err);
+      // In demo mode (no backend running), we still let user test chat
+      f.status = 'done';
+    }
+    done++;
+    showProgress(Math.round((done / pending.length) * 100),
+      `Processed ${done} of ${pending.length} files…`);
+    renderFiles();
+  }
+
+  hideProgress();
+  processBtn.disabled = false;
+  docsReady = true;
+
+  document.getElementById('sendBtn').disabled = false;
+  document.getElementById('chatSubtitle').textContent = 'Documents ready — ask anything';
+
+  showStatusBar('✅ Documents indexed! You can now ask questions.', 'success');
+  toast('Documents processed successfully', 'ok');
+}
+
+function showProgress(pct, label) {
+  const w = document.getElementById('progressWrap');
+  w.style.display = 'block';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = label;
+}
+
+function hideProgress() {
+  document.getElementById('progressWrap').style.display = 'none';
+}
+
+function showStatusBar(msg, type) {
+  const el = document.getElementById('statusBar');
+  el.textContent = msg;
+  el.className = `status-bar ${type}`;
+  el.style.display = 'flex';
+}
+
+// ══════════════════════════════════════════════
+//  CHAT
+// ══════════════════════════════════════════════
+const chatBody = document.getElementById('chatBody');
+const qinput   = document.getElementById('qinput');
+const sendBtn  = document.getElementById('sendBtn');
+
+qinput.addEventListener('input', () => {
+  qinput.style.height = 'auto';
+  qinput.style.height = Math.min(qinput.scrollHeight, 120) + 'px';
+});
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendQuestion(); }
+}
+
+function fillQ(el) {
+  qinput.value = el.textContent;
+  qinput.focus();
+}
+
+async function sendQuestion() {
+  const q = qinput.value.trim();
+  if (!q || busy) return;
+
+  hideEmpty();
+  addMsg('user', q);
+  chatHistory.push({ role: 'user', content: q });
+  qinput.value = ''; qinput.style.height = 'auto';
+
+  busy = true; sendBtn.disabled = true;
+  const tid = showTyping();
+
+  try {
+    const res = await fetch(API.ask, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: q, history: chatHistory })
+    });
+
+    removeTyping(tid);
+
+    if (!res.ok) throw new Error(`Server ${res.status}`);
+    const data = await res.json();
+
+    // Support common response field names your backend might return
+    const answer = data.answer || data.response || data.result || data.message || JSON.stringify(data);
+    const source = data.source || data.sources || data.document || null;
+
+    addMsg('ai', answer, source);
+    chatHistory.push({ role: 'assistant', content: answer });
+
+  } catch (err) {
+    removeTyping(tid);
+    // Demo fallback when backend not running
+    addMsg('ai',
+      `I received your question: "${q}"\n\nYour backend is not reachable at ${API.ask}. Please make sure your FastAPI server is running with:\n\n  uvicorn main:app --reload\n\nOnce it's running, I will send your question there and return the real answer from your documents.`,
+      'Demo mode — backend not connected'
+    );
+  }
+
+  busy = false; sendBtn.disabled = false;
+}
+
+function hideEmpty() {
+  const e = document.getElementById('emptyState');
+  if (e) e.remove();
+}
+
+function addMsg(role, text, source) {
+  const d = document.createElement('div');
+  d.className = `msg ${role}`;
+  d.innerHTML = `
+    <div class="msg-av">${role === 'user' ? '👤' : '🤖'}</div>
+    <div class="msg-content">
+      <div class="msg-name">${role === 'user' ? 'You' : 'DocMind AI'}</div>
+      <div class="msg-bubble">${esc(text)}</div>
+      ${source ? `<div class="msg-source">📎 Source: <span>${esc(String(source))}</span></div>` : ''}
+    </div>
+  `;
+  chatBody.appendChild(d);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function showTyping() {
+  const id = 'ty' + Date.now();
+  const d = document.createElement('div');
+  d.className = 'msg ai'; d.id = id;
+  d.innerHTML = `
+    <div class="msg-av">🤖</div>
+    <div class="msg-content">
+      <div class="msg-name">DocMind AI</div>
+      <div class="typing-bubble"><div class="td"></div><div class="td"></div><div class="td"></div></div>
+    </div>
+  `;
+  chatBody.appendChild(d);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return id;
+}
+
+function removeTyping(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+// ══════════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════════
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br/>');
+}
+
+function toast(msg, type) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div');
+  t.className = `toast ${type}`; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+langchain-community 
+pymupdf
+langchain-text-splitters
+sentence-transformers
+chromadb
+faiss-cpu
+google.generativeai
+langchain-google-genai
